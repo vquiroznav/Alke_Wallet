@@ -1,0 +1,122 @@
+:root {
+  --alke-primary: #4f9d92;
+  --alke-secondary: #f1f7f6;
+  --alke-accent: #ffd166;
+  --alke-dark: #2f3e46;
+  --alke-light: #ffffff;
+}
+
+/* 1. Backgrounds */
+.alke-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4f9d92 0%, #76c7b7 50%, #cdeee8 100%);
+}
+
+.alke-bg-soft {
+  min-height: 100vh;
+  background-color: var(--alke-secondary);
+}
+
+/* 2. Secciones */
+.alke-card {
+  max-width: 420px;
+  width: 100%;
+  padding: 32px;
+  border-radius: 16px;
+  border: none;
+  background-color: var(--alke-light);
+}
+
+/* 3. Botones */
+.alke-btn {
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 10px;
+  background-color: var(--alke-primary);
+  color: white;
+}
+
+.alke-btn:hover {
+  background-color: #3d8077;
+}
+
+.alke-action-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: var(--alke-primary);
+  color: white;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.alke-action-btn:hover {
+  transform: translateY(-3px);
+  background-color: #3d8077;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.alke-action-btn:active {
+  transform: scale(0.97);
+}
+
+.alke-btn-outline {
+  border: 2px solid var(--alke-primary);
+  color: var(--alke-primary);
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.alke-btn-outline:hover {
+  background-color: var(--alke-primary);
+  color: white;
+}
+
+/* Barra de Navegacion */
+.alke-navbar {
+  background-color: var(--alke-primary);
+}
+
+.alke-navbar .navbar-brand,
+.alke-navbar .nav-link,
+.alke-navbar .navbar-text {
+  color: white;
+}
+
+.alke-navbar .nav-link:hover {
+  text-decoration: underline;
+}
+
+/* Menu */
+#saldoBig {
+  font-size: 2.5rem;
+  color: var(--alke-primary);
+}
+
+/* Carrusel extra */
+.carousel .card {
+  border-radius: 14px;
+  background-color: var(--alke-light);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Contactos */
+.contacto-activo {
+  background-color: var(--alke-secondary);
+  border-left: 4px solid var(--alke-primary);
+}
+
+/* Tabla */
+.alke-table thead {
+  background-color: var(--alke-primary);
+  color: white;
+}
+
+.alke-table tbody tr:hover {
+  background-color: var(--alke-secondary);
+}

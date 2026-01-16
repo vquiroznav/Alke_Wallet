@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Menu Alke Wallet</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg alke-navbar px-4">
+      <a class="navbar-brand fw-bold" href="#">Alke Wallet</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="deposit.html">Depositar</a>
+          </li>
+          <li>
+            <a class="nav-link" href="sendmoney.html">Transferencia de Fondos</a>
+          </li>
+          <li>
+            <a class="nav-link" href="transactions.html">Historial de Transacciones</a>
+          </li>
+        </ul>
+
+        <span class="navbar-text me-3"> Saldo: <strong id="saldoNavbar"></strong> </span>
+
+        <button class="btn btn-outline-light btn-sm" onclick="window.location.href='login.html'">
+          Cerrar sesión
+        </button>
+      </div>
+    </nav>
+    <div class="container mt-5">
+      <h3>Bienvenid@ a tu Alke Wallet</h3>
+      <div class="row mt-4">
+        <div class="col-md-4 mx-auto">
+          <div class="card alke-card text-center d-flex justify-content-center align-items-center">
+            <p class="text-muted mb-1">Saldo disponible</p>
+            <h1 class="fw-bold" id="saldoBig">$0</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container mt-4">
+      <div class="row text-center">
+        <div class="col-md-4 mb-2">
+          <a href="deposit.html" class="btn alke-btn w-100 p-3"> 💰 Depositar </a>
+        </div>
+        <div class="col-md-4 mb-2">
+          <a href="sendmoney.html" class="btn alke-btn w-100 p-3"> 🔁 Transferir </a>
+        </div>
+        <div class="col-md-4 mb-2">
+          <a href="transactions.html" class="btn alke-btn w-100 p-3"> 📄 Historial </a>
+        </div>
+      </div>
+    </div>
+    <div class="container mt-4">
+      <div id="alkeCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="card p-4 text-center">
+              <h6 class="text-muted">Divisas hoy</h6>
+              <p class="mb-1">💵 USD: $930</p>
+              <p class="mb-0">💶 EUR: $1.010</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="card p-4 text-center">
+              <h6 class="text-muted">Frase del día</h6>
+              <p class="fst-italic mb-0">“El tiempo es todo el tiempo.”</p>
+              <small class="text-muted">— Albert Tesla</small>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="card p-4 text-center">
+              <h6 class="text-muted">Tip financiero</h6>
+              <p class="mb-0">
+                Separar tus gastos fijos del dinero disponible te ayuda a tomar mejores decisiones.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let saldo = Number(localStorage.getItem('saldo')) || 0;
+
+      document.getElementById('saldoNavbar').innerText = '$' + saldo.toLocaleString('es-CL');
+
+      document.getElementById('saldoBig').innerText = '$' + saldo.toLocaleString('es-CL');
+    </script>
+  </body>
+</html>

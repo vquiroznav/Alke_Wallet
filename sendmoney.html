@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="style/styles.css" />
+
+    <title>Transferencia a Terceros</title>
+  </head>
+
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="menu.html">Alke Wallet</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="deposit.html">Depositar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sendmoney.html">Transferir</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="transactions.html">Historial</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-5">
+      <h3 class="tect-center mb-4">Tranferencia</h3>
+
+      <p class="text-center">Saldo disponible <strong id="saldoActual"></strong></p>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card alke-card p-3 shadow-sm">
+            <h5>Agenda de Contactos</h5>
+
+            <input id="nombreContacto" class="form-control mb-2" placeholder="Nombre" />
+            <input id="correoContacto" class="form-control mb-2" placeholder="Correo" />
+            <input id="bancoContacto" class="form-control mb-2" placeholder="Banco" />
+            <select id="tipoCuenta" class="form-select mb-2">
+              <option value="">Selecciona tipo de cuenta</option>
+              <option value="Cuenta de Ahorro">Cuenta de Ahorro</option>
+              <option value="Cuenta Vista">Cuenta Vista</option>
+              <option value="Cuenta Corriente">Cuenta Corriente</option>
+            </select>
+
+            <input id="numeroCuenta" class="form-control mb-2" placeholder="Número de cuenta" />
+
+            <button class="btn btn-primary w-100 mb-3" onclick="agregarContacto()">
+              + Agregar Contacto
+            </button>
+
+            <ul class="list-group" id="listaContactos"></ul>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card p-4 shadow-sm">
+            <h5>Transferencia</h5>
+
+            <p>
+              Contacto Seleccionado:
+              <strong id="contactoSeleccionado"> Ninguno </strong>
+            </p>
+
+            <input
+              type="number"
+              min="1"
+              class="form-control mb-3"
+              id="monto"
+              placeholder="Monto a transferir"
+            />
+
+            <button class="btn btn-success w-100" onclick="confirmarTransferencia()">
+              Transferir
+            </button>
+
+            <a href="menu.html" class="btn btn-outline-secondary w-100 mt-2">
+              Volver al Menu principal
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="modalConfirmacion" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Confirmar Transferencia</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <p id="detalleConfirmacion"></p>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button class="btn btn-success" onclick="transferir()">Confirmar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let saldo = Number(localStorage.getItem('saldo')) || 0;
+      let contactos = JSON.parse(localStorage.getItem('contactos')) || [];
+      let transacciones = JSON.parse(localStorage.getItem('transacciones')) || [];
+      let contactoActual = null;
+      let indiceEditando = null;
+
+      document.getElementById('saldoActual').innerText = '$' + saldo.toLocaleString('es-CL');
+
+      function guardarContactos() {
+        localStorage.setItem('contactos', JSON.stringify(contactos));
+        mostrarContactos();
+      }
+
+      function mostrarContactos() {
+        let lista = document.getElementById('listaContactos');
+        lista.innerHTML = '';
+
+        contactos.forEach((c, index) => {
+          let li = document.createElement('li');
+
+          li.classList.add('contacto-activo');
+
+          li.className = 'contact-card';
+
+          li.innerHTML = `
+            <div onclick="seleccionarContacto(${index})">
+              <strong>${c.nombre}</strong><br />
+              <small class="text-muted">${c.correo}</small><br />
+              <small class="text-muted">${c.banco}</small>
+            </div>
+
+            <div class="mt-2 text-end">
+              <button class="btn btn-sm btn-outline-primary me-1"
+                onclick="editarContacto(${index})">
+                ✏️
+              </button>
+              <button class="btn btn-sm btn-outline-danger"
+                onclick="eliminarContacto(${index})">
+                🗑️
+              </button>
+            </div>
+          `;
+
+          lista.appendChild(li);
+        });
+      }
+
+      function agregarContacto() {
+        let nombre = document.getElementById('nombreContacto').value;
+        let correo = document.getElementById('correoContacto').value;
+        let banco = document.getElementById('bancoContacto').value;
+        let tipoCuenta = document.getElementById('tipoCuenta').value;
+        let numeroCuenta = document.getElementById('numeroCuenta').value;
+
+        if (!nombre || !correo || !banco || !tipoCuenta || !numeroCuenta) {
+          alert('Completa todos los datos del contacto');
+          return;
+        }
+
+        contactos.push({
+          nombre,
+          correo,
+          banco,
+          tipoCuenta,
+          numeroCuenta,
+        });
+
+        guardarContactos();
+
+        document.querySelectorAll('input').forEach((i) => (i.value = ''));
+      }
+
+      function eliminarContacto(index) {
+        if (!confirm('¿Seguro que deseas eliminar este contacto?')) return;
+
+        contactos.splice(index, 1);
+        localStorage.setItem('contactos', JSON.stringify(contactos));
+
+        contactoActual = null;
+        document.getElementById('contactoSeleccionado').innerText = 'Ninguno';
+
+        mostrarContactos();
+      }
+
+      function editarContacto(index) {
+        let c = contactos[index];
+
+        document.getElementById('nombreContacto').value = c.nombre;
+        document.getElementById('correoContacto').value = c.correo;
+        document.getElementById('bancoContacto').value = c.banco;
+        document.getElementById('tipoCuenta').value = c.tipoCuenta;
+        document.getElementById('numeroCuenta').value = c.numeroCuenta;
+
+        indiceEditando = index;
+      }
+
+      function seleccionarContacto(index) {
+        contactoActual = contactos[index];
+
+        document.getElementById(
+          'contactoSeleccionado'
+        ).innerText = `${contactoActual.nombre} - ${contactoActual.banco}
+        (${contactoActual.tipoCuenta} ${contactoActual.numeroCuenta})`;
+      }
+
+      function confirmarTransferencia() {
+        let monto = Number(document.getElementById('monto').value);
+
+        if (!contactoActual) {
+          alert('Por favor, selecciona un contacto!');
+          return;
+        }
+
+        if (monto <= 0 || isNaN(monto)) {
+          alert('El monto ingresado no es válido o excede saldo');
+          return;
+        }
+
+        if (monto > saldo) {
+          alert('Saldo insuficiente');
+          return;
+        }
+
+        document.getElementById(
+          'detalleConfirmacion'
+        ).innerText = `Transferir $${monto.toLocaleString('es-CL')} a ${contactoActual.nombre}`;
+
+        new bootstrap.Modal(document.getElementById('modalConfirmacion')).show();
+      }
+
+      function transferir() {
+        let monto = Number(document.getElementById('monto').value);
+
+        saldo -= monto;
+        localStorage.setItem('saldo', saldo);
+
+        transacciones.push({
+          tipo: 'Transferencia',
+          monto: monto,
+          destino: contactoActual.nombre,
+          cuenta: contactoActual.numeroCuenta,
+          fecha: new Date().toLocaleString(),
+        });
+
+        localStorage.setItem('transacciones', JSON.stringify(transacciones));
+
+        alert('Transferencia realizada con éxito!');
+        document.getElementById('monto').value = '';
+        window.location.href = 'menu.html';
+      }
+
+      mostrarContactos();
+    </script>
+  </body>
+</html>

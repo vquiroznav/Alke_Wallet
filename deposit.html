@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="style/styles.css" />
+
+    <title>Depositar</title>
+  </head>
+  <body class="alke-bg-soft">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="menu.html">Alke Wallet</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="deposit.html">Depositar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sendmoney.html">Transferir</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="transactions.html">Historial</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+      <div class="card alke-card shadow">
+        <h4 class="text-center mb-3">Depósito de fondos</h4>
+
+        <p class="text-center text-muted mb-4">
+          Saldo actual<br />
+          <strong id="saldoActual" class="fs-5"></strong>
+        </p>
+
+        <div class="mb-3">
+          <label class="form-label">¿Cuánto quieres depositar?</label>
+          <input type="number" min="1" id="monto" class="form-control" placeholder="Ej: 10.000" />
+        </div>
+
+        <button class="btn alke-btn w-100 mb-2" onclick="depositar()">Confirmar Depósito</button>
+
+        <a href="menu.html" class="btn btn-outline-secondary w-100"> Volver al menú </a>
+      </div>
+    </div>
+
+    <script>
+      let saldo = Number(localStorage.getItem('saldo')) || 0;
+      document.getElementById('saldoActual').innerText = '$' + saldo.toLocaleString('es-CL');
+
+      function depositar() {
+        let monto = Number(document.getElementById('monto').value);
+
+        if (monto <= 0 || isNaN(monto)) {
+          alert('Por favor, ingresa un monto válido');
+          return;
+        }
+
+        saldo += monto;
+        localStorage.setItem('saldo', saldo);
+
+        let transacciones = JSON.parse(localStorage.getItem('transacciones')) || [];
+
+        transacciones.push({
+          tipo: 'Depósito',
+          monto: monto,
+          fecha: new Date().toLocaleString(),
+        });
+
+        localStorage.setItem('transacciones', JSON.stringify(transacciones));
+
+        alert('Depósito realizado con éxito');
+        window.location.href = 'menu.html';
+      }
+    </script>
+  </body>
+</html>
